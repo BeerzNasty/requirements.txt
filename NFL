@@ -1,0 +1,234 @@
+import streamlit as st
+
+st.set_page_config(page_title="NFL Playoff Fantasy 2026", layout="centered")
+st.title("🏈 2025-26 NFL Playoff Fantasy Football App")
+st.markdown("**Full PPR Scoring | One player/DEF per playoff team**")
+st.caption("Roster: 2 QB | 4 RB | 4 WR | 2 TE | 1 K | 1 DEF")
+
+# Updated team rosters as of January 1, 2026
+teams = {
+    "Buffalo Bills": {
+        "QB": ["Josh Allen"],
+        "RB": ["James Cook", "Ray Davis", "Ty Johnson"],
+        "WR": ["Khalil Shakir", "Amari Cooper", "Keon Coleman", "Curtis Samuel", "Mack Hollins"],
+        "TE": ["Dalton Kincaid", "Dawson Knox"],
+        "K": ["Tyler Bass"],
+        "DEF": "Buffalo Bills DEF"
+    },
+    "Denver Broncos": {
+        "QB": ["Bo Nix"],
+        "RB": ["Javonte Williams", "Jaleel McLaughlin", "Audric Estime", "Tyler Badie"],
+        "WR": ["Courtland Sutton", "Marvin Mims Jr.", "Troy Franklin", "Devaughn Vele"],
+        "TE": ["Greg Dulcich", "Lucas Krull"],
+        "K": ["Wil Lutz"],
+        "DEF": "Denver Broncos DEF"
+    },
+    "Houston Texans": {
+        "QB": ["C.J. Stroud"],
+        "RB": ["Joe Mixon", "Woody Marks", "Dameon Pierce", "Nick Chubb", "Dare Ogunbowale", "Jawhar Jordan"],
+        "WR": ["Nico Collins", "Tank Dell", "Robert Woods", "John Metchie III"],
+        "TE": ["Dalton Schultz", "Cade Stover", "Brevin Jordan"],
+        "K": ["Ka'imi Fairbairn"],
+        "DEF": "Houston Texans DEF"
+    },
+    "Jacksonville Jaguars": {
+        "QB": ["Trevor Lawrence"],
+        "RB": ["Travis Etienne Jr.", "Tank Bigsby", "D'Ernest Johnson"],
+        "WR": ["Brian Thomas Jr.", "Gabe Davis", "Christian Kirk"],
+        "TE": ["Evan Engram", "Brenton Strange"],
+        "K": ["Cam Little"],
+        "DEF": "Jacksonville Jaguars DEF"
+    },
+    "Los Angeles Chargers": {
+        "QB": ["Justin Herbert"],
+        "RB": ["J.K. Dobbins", "Gus Edwards", "Hassan Haskins", "Kimani Vidal"],
+        "WR": ["Ladd McConkey", "Quentin Johnston", "Joshua Palmer", "DJ Chark"],
+        "TE": ["Will Dissly", "Stone Smartt", "Hayden Hurst"],
+        "K": ["Cameron Dicker"],
+        "DEF": "Los Angeles Chargers DEF"
+    },
+    "New England Patriots": {
+        "QB": ["Drake Maye"],
+        "RB": ["Rhamondre Stevenson", "Antonio Gibson"],
+        "WR": ["Demario Douglas", "Ja'Lynn Polk", "Kayshon Boutte", "DeMario Douglas"],
+        "TE": ["Hunter Henry", "Austin Hooper"],
+        "K": ["Joey Slye"],
+        "DEF": "New England Patriots DEF"
+    },
+    "Pittsburgh Steelers": {
+        "QB": ["Russell Wilson", "Justin Fields"],
+        "RB": ["Najee Harris", "Jaylen Warren", "Cordarrelle Patterson"],
+        "WR": ["George Pickens", "Calvin Austin III", "Van Jefferson"],
+        "TE": ["Pat Freiermuth", "Darnell Washington"],
+        "K": ["Chris Boswell"],
+        "DEF": "Pittsburgh Steelers DEF"
+    },
+    "Chicago Bears": {
+        "QB": ["Caleb Williams"],
+        "RB": ["D'Andre Swift", "Roschon Johnson", "Travis Homer"],
+        "WR": ["DJ Moore", "Rome Odunze", "Keenan Allen"],
+        "TE": ["Cole Kmet", "Gerald Everett"],
+        "K": ["Cairo Santos"],
+        "DEF": "Chicago Bears DEF"
+    },
+    "Green Bay Packers": {
+        "QB": ["Jordan Love"],
+        "RB": ["Josh Jacobs", "MarShawn Lloyd", "Emanuel Wilson"],
+        "WR": ["Jayden Reed", "Christian Watson", "Romeo Doubs", "Dontayvion Wicks"],
+        "TE": ["Tucker Kraft", "Luke Musgrave", "Ben Sims"],
+        "K": ["Brandon McManus"],
+        "DEF": "Green Bay Packers DEF"
+    },
+    "Los Angeles Rams": {
+        "QB": ["Matthew Stafford"],
+        "RB": ["Kyren Williams", "Blake Corum", "Ronnie Rivers"],
+        "WR": ["Puka Nacua", "Cooper Kupp", "Demarcus Robinson", "Tut Atwell"],
+        "TE": ["Tyler Higbee", "Colby Parkinson", "Davis Allen"],
+        "K": ["Joshua Karty"],
+        "DEF": "Los Angeles Rams DEF"
+    },
+    "Philadelphia Eagles": {
+        "QB": ["Jalen Hurts"],
+        "RB": ["Saquon Barkley", "Kenneth Gainwell", "Will Shipley"],
+        "WR": ["A.J. Brown", "DeVonta Smith", "Jahan Dotson"],
+        "TE": ["Dallas Goedert", "Grant Calcaterra"],
+        "K": ["Jake Elliott"],
+        "DEF": "Philadelphia Eagles DEF"
+    },
+    "San Francisco 49ers": {
+        "QB": ["Brock Purdy"],
+        "RB": ["Christian McCaffrey", "Isaac Guerendo", "Patrick Taylor Jr."],
+        "WR": ["Deebo Samuel", "Brandon Aiyuk", "Ricky Pearsall", "Jauan Jennings"],
+        "TE": ["George Kittle", "Eric Saubert"],
+        "K": ["Jake Moody"],
+        "DEF": "San Francisco 49ers DEF"
+    },
+    "Seattle Seahawks": {
+        "QB": ["Geno Smith"],
+        "RB": ["Kenneth Walker III", "Zach Charbonnet", "Kenny McIntosh"],
+        "WR": ["DK Metcalf", "Jaxon Smith-Njigba", "Tyler Lockett"],
+        "TE": ["Noah Fant", "AJ Barner", "Brady Russell"],
+        "K": ["Jason Myers"],
+        "DEF": "Seattle Seahawks DEF"
+    },
+    "Carolina Panthers": {
+        "QB": ["Bryce Young"],
+        "RB": ["Chuba Hubbard", "Miles Sanders", "Raheem Blackshear"],
+        "WR": ["Xavier Legette", "Adam Thielen", "Jalen Coker", "David Moore"],
+        "TE": ["Tommy Tremble", "Ja'Tavion Sanders"],
+        "K": ["Eddy Piñeiro"],
+        "DEF": "Carolina Panthers DEF"
+    }
+}
+
+roster_limits = {"QB": 2, "RB": 4, "WR": 4, "TE": 2, "K": 1, "DEF": 1}
+
+# Session state
+if 'roster' not in st.session_state:
+    st.session_state.roster = {pos: [] for pos in roster_limits}
+if 'used_teams' not in st.session_state:
+    st.session_state.used_teams = set()
+
+remaining_teams = [t for t in teams if t not in st.session_state.used_teams]
+
+if remaining_teams:
+    st.subheader(f"Teams remaining: {len(remaining_teams)} / 14")
+    team = st.selectbox("Choose a team", sorted(remaining_teams))
+
+    options = []
+    option_map = {}
+    for pos, players in teams[team].items():
+        if pos == "DEF":
+            label = f"DEF: {players}"
+            options.append(label)
+            option_map[label] = ("DEF", players)
+        else:
+            for player in players:
+                label = f"{pos}: {player}"
+                options.append(label)
+                option_map[label] = (pos, player)
+
+    choice = st.selectbox("Select player or defense", options)
+
+    if st.button("Add to Roster"):
+        pos, player = option_map[choice]
+        if len(st.session_state.roster[pos]) >= roster_limits[pos]:
+            st.error(f"You already have {roster_limits[pos]} {pos}(s)!")
+        else:
+            st.session_state.roster[pos].append((player, team))
+            st.session_state.used_teams.add(team)
+            st.success(f"Added **{player}** ({team}) → {pos}")
+            st.rerun()
+
+else:
+    st.success("🎉 **Your roster is complete!**")
+    for pos in roster_limits:
+        players = st.session_state.roster[pos]
+        player_list = ", ".join([p[0] for p in players]) if players else "—"
+        st.write(f"**{pos}** ({len(players)}/{roster_limits[pos]}): {player_list}")
+
+    st.markdown("---")
+    st.subheader("📊 Calculate PPR Playoff Points")
+
+    if st.button("Start Scoring Calculator"):
+        with st.form("scoring_form"):
+            total_points = 0.0
+            st.info("Enter **cumulative** stats across all playoff games played.")
+
+            for pos in roster_limits:
+                st.markdown(f"### {pos}")
+                for player, team in st.session_state.roster[pos]:
+                    with st.expander(f"{player} ({team})"):
+                        if pos == "DEF":
+                            pa = st.number_input("Points Allowed", min_value=0, value=0, key=f"{player}_pa")
+                            sacks = st.number_input("Sacks", min_value=0, value=0, key=f"{player}_sacks")
+                            ints = st.number_input("INTs", min_value=0, value=0, key=f"{player}_ints")
+                            fr = st.number_input("Fumble Recoveries", min_value=0, value=0, key=f"{player}_fr")
+                            td = st.number_input("Def/ST TDs", min_value=0, value=0, key=f"{player}_td")
+                            safety = st.number_input("Safeties", min_value=0, value=0, key=f"{player}_safety")
+                            blk = st.number_input("Blocked Kicks", min_value=0, value=0, key=f"{player}_blk")
+
+                            points = 0
+                            if pa == 0: points += 10
+                            elif pa <= 6: points += 7
+                            elif pa <= 13: points += 4
+                            elif pa <= 20: points += 1
+                            elif pa <= 27: points += 0
+                            elif pa <= 34: points += -1
+                            else: points += -4
+                            points += sacks * 1 + ints * 2 + fr * 2 + td * 6 + safety * 2 + blk * 2
+
+                        elif pos == "K":
+                            xp = st.number_input("XP Made", min_value=0, value=0, key=f"{player}_xp")
+                            fg39 = st.number_input("FG 0-39 yd", min_value=0, value=0, key=f"{player}_fg39")
+                            fg49 = st.number_input("FG 40-49 yd", min_value=0, value=0, key=f"{player}_fg49")
+                            fg50 = st.number_input("FG 50+ yd", min_value=0, value=0, key=f"{player}_fg50")
+                            points = xp * 1 + fg39 * 3 + fg49 * 4 + fg50 * 5
+
+                        else:
+                            pass_td = st.number_input("Pass TD", min_value=0, value=0, key=f"{player}_ptd")
+                            pass_yd = st.number_input("Pass Yards", min_value=0, value=0, key=f"{player}_pyd")
+                            ints = st.number_input("INTs Thrown", min_value=0, value=0, key=f"{player}_int")
+                            rush_td = st.number_input("Rush TD", min_value=0, value=0, key=f"{player}_rtd")
+                            rush_yd = st.number_input("Rush Yards", min_value=0, value=0, key=f"{player}_ryd")
+                            rec = st.number_input("Receptions", min_value=0, value=0, key=f"{player}_rec")
+                            rec_td = st.number_input("Rec TD", min_value=0, value=0, key=f"{player}_rectd")
+                            rec_yd = st.number_input("Rec Yards", min_value=0, value=0, key=f"{player}_recyd")
+                            twopt = st.number_input("2-Pt Conv", min_value=0, value=0, key=f"{player}_2pt")
+                            fuml = st.number_input("Fumbles Lost", min_value=0, value=0, key=f"{player}_fuml")
+
+                            points = (pass_td * 4) + (pass_yd / 25) - (ints * 2) + \
+                                     (rush_td * 6) + (rush_yd / 10) + \
+                                     (rec_td * 6) + (rec_yd / 10) + (rec * 1) + \
+                                     (twopt * 2) - (fuml * 2)
+
+                        st.write(f"**{player} earns: {round(points, 2)} PPR points**")
+                        total_points += points
+
+            submitted = st.form_submit_button("Calculate Total Score")
+            if submitted:
+                st.balloons()
+                st.success(f"🏆 **Your Total Playoff PPR Points: {round(total_points, 2)}**")
+
+st.markdown("---")
+st.caption("App by Grok | Updated January 1, 2026 | Enjoy the playoffs!")
